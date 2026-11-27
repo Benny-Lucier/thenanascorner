@@ -136,8 +136,21 @@ details p { margin: 0.8rem 0 0; color: var(--ink-soft); }
 
 /* ---------- Social ---------- */
 .social { background: var(--paper); }
+.social h2 a { text-decoration: none; color: var(--rose-dark); }
+.social h2 a:hover { color: var(--ink); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 2rem 0; }
 .gallery .placeholder-img { aspect-ratio: 1; }
+.ig-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  max-width: 900px; margin: 2rem auto; justify-items: center; align-items: start;
+}
+/* Undo the testimonial blockquote styling until Instagram's script swaps in the embed. */
+.ig-grid blockquote.instagram-media {
+  margin: 0 !important; width: 100%; max-width: 420px; min-width: 0 !important;
+  background: #fff; border: 1px solid #dbdbdb; border-radius: 12px; box-shadow: none; padding: 2rem 1rem;
+}
+.ig-grid blockquote.instagram-media::before { content: none; }
+.ig-grid iframe.instagram-media { margin: 0 !important; min-width: 0 !important; max-width: 420px !important; width: 100% !important; border-radius: 12px !important; }
 
 /* ---------- Footer ---------- */
 footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2rem; }
