@@ -11,10 +11,10 @@
 
 const CONFIG = {
   // Where new booking notifications are sent (your GoDaddy address).
-  NOTIFY_EMAIL: 'CHANGE-ME@thenanascorner.com',
+  NOTIFY_EMAIL: 'events@thenanascorner.com',
 
   // Customers who reply to their confirmation email reach this address.
-  REPLY_TO: 'CHANGE-ME@thenanascorner.com',
+  REPLY_TO: 'events@thenanascorner.com',
 
   // Sender name shown in both emails.
   BUSINESS_NAME: "Nana's Corner",
