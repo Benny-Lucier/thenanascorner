@@ -3,17 +3,377 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Nana's Corner</title>
+  <title>Nana's Corner</title>
+  <meta name="description" content="[One-sentence description of Nana's Corner for search engines and link previews.]">
+  <meta property="og:title" content="Nana's Corner">
+  <meta property="og:description" content="[One-sentence description of Nana's Corner.]">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #fdf8f3; color: #3a2e28; }
-    main { text-align: center; padding: 2rem; }
-    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    :root {
+      --cream: #fbf6ec;
+      --paper: #fffdf8;
+      --ink: #4a3b36;
+      --ink-soft: #7a6a63;
+      --rose: #d9727f;
+      --rose-dark: #b9535f;
+      --sage: #8fa98a;
+      --butter: #f2d58a;
+      --blush: #f6dcdc;
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(74, 59, 54, 0.08);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.15; margin: 0 0 0.5em; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+    h3 { font-size: 1.3rem; }
+    p { margin: 0 0 1em; }
+    a { color: var(--rose-dark); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 5rem 0; }
+    .pretitle {
+      text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700;
+      font-size: 0.85rem; color: var(--rose-dark); margin-bottom: 0.75rem;
+    }
+    .center { text-align: center; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.6rem; border-radius: 999px;
+      background: var(--rose); color: #fff; font-weight: 700; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: var(--rose-dark); transform: translateY(-1px); }
+    .btn.outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+    .btn.outline:hover { background: var(--ink); color: var(--cream); }
+    .placeholder-img {
+      background: repeating-linear-gradient(45deg, var(--blush), var(--blush) 12px, #f9e8e8 12px, #f9e8e8 24px);
+      border-radius: var(--radius); display: grid; place-items: center;
+      color: var(--ink-soft); font-weight: 600; font-size: 0.9rem; text-align: center; padding: 1rem;
+    }
+
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 246, 236, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(74, 59, 54, 0.08);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.5rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: 0.04em; }
+    .nav-links a:hover { color: var(--rose-dark); }
+    .nav-links .btn { color: #fff; padding: 0.55rem 1.2rem; }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 1.8rem; color: var(--ink); cursor: pointer; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 6rem 0 5rem; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .hero p.lead { font-size: 1.2rem; color: var(--ink-soft); max-width: 34ch; }
+    .hero .actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .hero .placeholder-img { aspect-ratio: 4 / 5; }
+
+    /* ---------- About ---------- */
+    .about { background: var(--paper); }
+    .about .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3.5rem; align-items: center; }
+    .about .placeholder-img { aspect-ratio: 1; border-radius: 50%; }
+    .checklist { list-style: none; padding: 0; margin: 1.5rem 0; }
+    .checklist li { padding-left: 1.8rem; position: relative; margin-bottom: 0.6rem; font-weight: 600; }
+    .checklist li::before { content: "\2665"; position: absolute; left: 0; color: var(--rose); }
+
+    /* ---------- Offerings / Events ---------- */
+    .offerings { background: var(--sage); color: var(--paper); }
+    .offerings .pretitle { color: var(--butter); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .card {
+      background: var(--paper); color: var(--ink); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card .placeholder-img { aspect-ratio: 4 / 3; border-radius: 0; }
+    .card-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+    .card .meta { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
+    .card .btn { margin-top: auto; align-self: flex-start; }
+
+    /* ---------- Testimonials ---------- */
+    .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    blockquote {
+      margin: 0; background: var(--paper); border-radius: var(--radius); padding: 2rem;
+      box-shadow: var(--shadow); position: relative;
+    }
+    blockquote::before {
+      content: "\201C"; font-family: "Fraunces", serif; font-size: 4rem; color: var(--blush);
+      position: absolute; top: 0.2rem; left: 1rem; line-height: 1;
+    }
+    blockquote p { position: relative; font-size: 1.05rem; }
+    blockquote cite { font-style: normal; font-weight: 700; color: var(--rose-dark); }
+
+    /* ---------- CTA band ---------- */
+    .cta { background: var(--butter); padding: 4rem 0; }
+    .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .cta h2 { margin: 0; }
+
+    /* ---------- FAQ ---------- */
+    .faq .wrap { max-width: 820px; }
+    details {
+      background: var(--paper); border-radius: var(--radius); padding: 1.1rem 1.4rem;
+      margin-bottom: 0.9rem; box-shadow: var(--shadow);
+    }
+    summary {
+      cursor: pointer; font-weight: 700; font-size: 1.08rem; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.5rem; color: var(--rose); transition: transform 0.2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin: 0.8rem 0 0; color: var(--ink-soft); }
+
+    /* ---------- Social ---------- */
+    .social { background: var(--paper); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    .gallery .placeholder-img { aspect-ratio: 1; }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2rem; }
+    footer .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; }
+    footer a { color: var(--cream); text-decoration: none; opacity: 0.85; }
+    footer a:hover { opacity: 1; text-decoration: underline; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 0.4rem; }
+    footer .logo { color: var(--cream); }
+    .copyright { text-align: center; opacity: 0.6; font-size: 0.85rem; margin-top: 2.5rem; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 820px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        flex-direction: column; background: var(--cream); padding: 1.5rem; gap: 1.2rem;
+        border-bottom: 1px solid rgba(74, 59, 54, 0.1);
+      }
+      .nav-links.open { display: flex; }
+      .hero .wrap, .about .wrap, footer .wrap { grid-template-columns: 1fr; }
+      .hero { padding-top: 3rem; }
+      .about .placeholder-img { max-width: 280px; margin: 0 auto; }
+      section { padding: 3.5rem 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>The Nana's Corner</h1>
-    <p>Coming soon.</p>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="#top" class="logo">Nana's Corner</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#offerings">[Offerings]</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="btn">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <div class="pretitle">[Short tagline &middot; City, State]</div>
+          <h1>Welcome to Nana's Corner</h1>
+          <p class="lead">[One or two sentences saying what Nana's Corner is and who it's for.]</p>
+          <div class="actions">
+            <a href="#offerings" class="btn">[Main call to action]</a>
+            <a href="#about" class="btn outline">Learn more</a>
+          </div>
+        </div>
+        <div class="placeholder-img">[Hero photo]</div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="placeholder-img">[Photo of Nana / owner]</div>
+        <div>
+          <div class="pretitle">About us</div>
+          <h2>[Hi, I'm Name!]</h2>
+          <p>[The story behind Nana's Corner: why it started and what makes it special.]</p>
+          <ul class="checklist">
+            <li>[Highlight one]</li>
+            <li>[Highlight two]</li>
+            <li>[Highlight three]</li>
+          </ul>
+          <p>[A closing line inviting people in.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OFFERINGS / EVENTS ===== -->
+    <section class="offerings" id="offerings">
+      <div class="wrap">
+        <div class="center">
+          <div class="pretitle">[Offerings]</div>
+          <h2>[What we offer]</h2>
+          <p>[A short intro line for this section.]</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="placeholder-img">[Photo]</div>
+            <div class="card-body">
+              <div class="meta">[Date / price / detail]</div>
+              <h3>[Item one]</h3>
+              <p>[Short description.]</p>
+              <a href="#contact" class="btn">[Button]</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="placeholder-img">[Photo]</div>
+            <div class="card-body">
+              <div class="meta">[Date / price / detail]</div>
+              <h3>[Item two]</h3>
+              <p>[Short description.]</p>
+              <a href="#contact" class="btn">[Button]</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="placeholder-img">[Photo]</div>
+            <div class="card-body">
+              <div class="meta">[Date / price / detail]</div>
+              <h3>[Item three]</h3>
+              <p>[Short description.]</p>
+              <a href="#contact" class="btn">[Button]</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials">
+      <div class="wrap">
+        <div class="center">
+          <div class="pretitle">Kind words</div>
+          <h2>What people are saying</h2>
+        </div>
+        <div class="quotes">
+          <blockquote>
+            <p>[Customer quote one.]</p>
+            <cite>&mdash; [Name]</cite>
+          </blockquote>
+          <blockquote>
+            <p>[Customer quote two.]</p>
+            <cite>&mdash; [Name]</cite>
+          </blockquote>
+          <blockquote>
+            <p>[Customer quote three.]</p>
+            <cite>&mdash; [Name]</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA BAND ===== -->
+    <section class="cta">
+      <div class="wrap">
+        <h2>[A friendly call to action]</h2>
+        <a href="#contact" class="btn">[Button]</a>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="center">
+          <div class="pretitle">FAQ</div>
+          <h2>We've got answers</h2>
+        </div>
+        <details>
+          <summary>[Question one?]</summary>
+          <p>[Answer one.]</p>
+        </details>
+        <details>
+          <summary>[Question two?]</summary>
+          <p>[Answer two.]</p>
+        </details>
+        <details>
+          <summary>[Question three?]</summary>
+          <p>[Answer three.]</p>
+        </details>
+        <details>
+          <summary>How do I contact you?</summary>
+          <p>[Email, phone, or social handle.]</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== SOCIAL ===== -->
+    <section class="social center">
+      <div class="wrap">
+        <div class="pretitle">Follow along</div>
+        <h2>[Follow us @handle]</h2>
+        <div class="gallery">
+          <div class="placeholder-img">[Photo]</div>
+          <div class="placeholder-img">[Photo]</div>
+          <div class="placeholder-img">[Photo]</div>
+          <div class="placeholder-img">[Photo]</div>
+        </div>
+        <a href="#" class="btn">[Follow on Instagram]</a>
+      </div>
+    </section>
+
   </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="wrap">
+      <div>
+        <a href="#top" class="logo">Nana's Corner</a>
+        <p>[Short sign-off line.]</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#offerings">[Offerings]</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:[email]">[email]</a></li>
+          <li><a href="#">[Instagram]</a></li>
+          <li><a href="#">[Facebook]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">&copy; <span id="year">2026</span> Nana's Corner</div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
