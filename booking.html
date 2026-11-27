@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Spot | Nana's Corner</title>
+  <meta name="description" content="Request a booking at Nana's Corner.">
+  <meta property="og:title" content="Book a Spot | Nana's Corner">
+  <meta property="og:description" content="Request a booking at Nana's Corner.">
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gochi+Hand&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="index.html" class="logo"><img src="logo.webp" alt="">Nana's Corner</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#offerings">[Offerings]</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="booking.html" class="btn" aria-current="page">Book</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="pretitle">Bookings</div>
+        <h1>Save your spot</h1>
+        <p class="lead">[A sentence inviting people to book: what they can book and how soon you'll reply.]</p>
+      </div>
+    </section>
+
+    <!-- ===== BOOKING FORM ===== -->
+    <section class="booking">
+      <div class="wrap">
+
+        <div class="form-card">
+          <form id="booking-form" novalidate>
+            <h2>Booking request</h2>
+            <p class="form-note" style="margin-bottom:1.5rem">Fields marked * are required. This is a request, not a confirmed booking: we'll get back to you to confirm.</p>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label for="offering">What would you like to book? *</label>
+                <!-- Keep these in step with the offerings on the home page. -->
+                <select id="offering" name="offering" required>
+                  <option value="" disabled selected>Choose one&hellip;</option>
+                  <option>[Item one]</option>
+                  <option>[Item two]</option>
+                  <option>[Item three]</option>
+                  <option>Private party or group</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="date">Preferred date *</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="alt-date">Backup date <span class="hint">(optional)</span></label>
+                <input type="date" id="alt-date" name="alt_date">
+              </div>
+
+              <fieldset class="field full">
+                <legend>Time of day</legend>
+                <div class="chips">
+                  <label><input type="radio" name="time" value="Morning" checked><span>Morning</span></label>
+                  <label><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
+                  <label><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+                  <label><input type="radio" name="time" value="Flexible"><span>I'm flexible</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="guests">Number of people *</label>
+                <input type="number" id="guests" name="guests" min="1" max="50" value="1" required>
+              </div>
+              <div class="field">
+                <label for="name">Your name *</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+              </div>
+
+              <div class="field">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone <span class="hint">(optional)</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel">
+              </div>
+
+              <div class="field full">
+                <label for="notes">Anything we should know? <span class="hint">(ages, allergies, occasion, questions)</span></label>
+                <textarea id="notes" name="notes"></textarea>
+              </div>
+            </div>
+
+            <!-- Spam trap: real people never see or fill this. -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Send booking request</button>
+              <p class="form-note">We usually reply within [1&ndash;2 days].</p>
+            </div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="booking-done" id="booking-done" hidden tabindex="-1">
+            <div class="big">&#10047;</div>
+            <h2>Thank you!</h2>
+            <p>Your request is in. We'll be in touch at <strong id="done-email"></strong> to confirm the details.</p>
+            <a href="index.html" class="btn outline">Back to home</a>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="side-card">
+            <h3>How it works</h3>
+            <ol class="steps">
+              <li><strong>Send a request</strong>Pick what you'd like and when.</li>
+              <li><strong>We confirm</strong>We'll check availability and reply by email.</li>
+              <li><strong>[Pay / reserve]</strong>[How payment or deposits work.]</li>
+              <li><strong>Come and create</strong>We'll have everything ready for you.</li>
+            </ol>
+          </div>
+          <div class="side-card tint">
+            <h3>Good to know</h3>
+            <ul class="checklist" style="margin:0">
+              <li>[Cancellation or rescheduling policy]</li>
+              <li>[Location / parking]</li>
+              <li>[Ages welcome, what to bring]</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>Rather talk it through?</h3>
+            <p>Email <a href="mailto:[email]">[email]</a> or call [phone] and we'll sort it out together.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="wrap">
+      <div>
+        <a href="index.html" class="logo">Nana's Corner</a>
+        <p>Create, Learn, Gather.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#offerings">[Offerings]</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="booking.html">Book</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:[email]">[email]</a></li>
+          <li><a href="#">[Instagram]</a></li>
+          <li><a href="#">[Facebook]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">&copy; <span id="year">2026</span> Nana's Corner</div>
+  </footer>
+
+  <script>
+    /* ---- Booking settings ----
+       BOOKING_ENDPOINT: a form service URL (for example a Formspree form,
+       https://formspree.io/f/xxxxxxx) that emails each request to you.
+       Leave it empty and the form opens the visitor's email app instead,
+       pre-filled and addressed to BOOKING_EMAIL. */
+    const BOOKING_ENDPOINT = '';
+    const BOOKING_EMAIL = '[email]';
+
+    // Mobile menu
+    const toggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Booking form
+    const form = document.getElementById('booking-form');
+    const status = document.getElementById('form-status');
+    const date = form.elements.date;
+    const altDate = form.elements.alt_date;
+
+    // No dates in the past (local time, not UTC).
+    const now = new Date();
+    const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    date.min = today;
+    altDate.min = today;
+    date.addEventListener('change', () => { altDate.min = date.value || today; });
+
+    // Pre-select an offering from a link like booking.html?offering=[Item one]
+    const wanted = new URLSearchParams(location.search).get('offering');
+    if (wanted) {
+      const match = [...form.elements.offering.options].find(o => o.value === wanted);
+      if (match) match.selected = true;
+    }
+
+    function summary(data) {
+      return [
+        'Booking request',
+        '',
+        'What: ' + data.get('offering'),
+        'Preferred date: ' + data.get('date'),
+        'Backup date: ' + (data.get('alt_date') || '-'),
+        'Time of day: ' + data.get('time'),
+        'People: ' + data.get('guests'),
+        '',
+        'Name: ' + data.get('name'),
+        'Email: ' + data.get('email'),
+        'Phone: ' + (data.get('phone') || '-'),
+        '',
+        'Notes:',
+        data.get('notes') || '-'
+      ].join('\n');
+    }
+
+    function showDone(email) {
+      form.hidden = true;
+      const done = document.getElementById('booking-done');
+      document.getElementById('done-email').textContent = email;
+      done.hidden = false;
+      done.focus();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.className = 'form-status';
+
+      if (!form.checkValidity()) {
+        const bad = form.querySelector(':invalid');
+        const label = bad.labels?.[0]?.textContent.replace('*', '').replace(/\(.*\)/, '').trim();
+        status.textContent = label ? 'Please check “' + label + '”.' : 'Please check the highlighted field.';
+        status.classList.add('error');
+        bad.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return;
+
+      if (!BOOKING_ENDPOINT) {
+        const subject = 'Booking request: ' + data.get('offering') + ' on ' + data.get('date');
+        location.href = 'mailto:' + BOOKING_EMAIL +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(summary(data));
+        status.textContent = 'Your email app should open with the request filled in. Just press send.';
+        return;
+      }
+
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        data.append('_subject', 'Booking request: ' + data.get('offering') + ' on ' + data.get('date'));
+        data.append('summary', summary(data));
+        const res = await fetch(BOOKING_ENDPOINT, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error(res.status);
+        showDone(data.get('email'));
+      } catch (err) {
+        status.innerHTML = 'Sorry, that didn’t go through. Please try again, or email us at <a href="mailto:' + BOOKING_EMAIL + '">' + BOOKING_EMAIL + '</a>.';
+        status.classList.add('error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send booking request';
+      }
+    });
+  </script>
+</body>
+</html>
