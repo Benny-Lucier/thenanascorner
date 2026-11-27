@@ -48,7 +48,7 @@ section { padding: 5rem 0; }
   transition: background 0.2s, transform 0.2s;
 }
 .btn:hover { background: var(--rose-dark); transform: translateY(-1px); }
-.btn.outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.btn.outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: calc(0.85rem - 2px) calc(1.6rem - 2px); }
 .btn.outline:hover { background: var(--ink); color: var(--cream); }
 .placeholder-img {
   background: repeating-linear-gradient(45deg, var(--blush), var(--blush) 12px, #eef2f6 12px, #eef2f6 24px);
@@ -70,6 +70,9 @@ header.nav {
 .nav-links a { color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: 0.04em; }
 .nav-links a:hover { color: var(--rose-dark); }
 .nav-links .btn { color: #fff; padding: 0.55rem 1.2rem; }
+.nav-links .btn.outline { color: var(--ink); padding: calc(0.55rem - 2px) calc(1.2rem - 2px); }
+.nav-links .btn.outline:hover { color: var(--cream); }
+.nav-links li:has(.btn.outline) { margin-right: -1rem; }
 .menu-toggle { display: none; background: none; border: 0; font-size: 1.8rem; color: var(--ink); cursor: pointer; }
 
 /* ---------- Hero ---------- */
@@ -240,3 +243,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .form-card { padding: 1.5rem; }
   .page-hero { padding: 3rem 0 2rem; }
 }
+
+/* ---------- Shop (coming soon) ---------- */
+.soon { padding-top: 0; }
+.soon-card {
+  max-width: 680px; margin: 0 auto; text-align: center;
+  background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 3rem 2rem;
+}
+.soon-card .big { font-size: 3rem; color: var(--flower); line-height: 1; margin-bottom: 0.5rem; }
+.soon-card .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }

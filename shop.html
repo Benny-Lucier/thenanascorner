@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Nana's Corner</title>
+  <meta name="description" content="The Nana's Corner shop is coming soon.">
+  <meta property="og:title" content="Shop | Nana's Corner">
+  <meta property="og:description" content="The Nana's Corner shop is coming soon.">
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gochi+Hand&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="index.html" class="logo"><img src="logo.webp" alt="">Nana's Corner</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#offerings">[Offerings]</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="shop.html" class="btn outline" aria-current="page">Shop</a></li>
+        <li><a href="booking.html" class="btn">Book</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="pretitle">Shop</div>
+        <h1>Coming soon</h1>
+        <p class="lead">We're putting together something special. Check back soon!</p>
+      </div>
+    </section>
+
+    <section class="soon">
+      <div class="wrap">
+        <div class="soon-card">
+          <div class="big">&#10047;</div>
+          <h2>Be the first to know</h2>
+          <p>Follow us on Instagram for a first look at what's coming and news of when the shop opens.</p>
+          <div class="actions">
+            <a href="https://www.instagram.com/_nanascorner_/" class="btn" target="_blank" rel="noopener">Follow @_nanascorner_</a>
+            <a href="booking.html" class="btn outline">Book a spot instead</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="wrap">
+      <div>
+        <a href="index.html" class="logo">Nana's Corner</a>
+        <p>Create, Learn, Gather.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#offerings">[Offerings]</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="booking.html">Book</a></li>
+          <li><a href="shop.html">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:[email]">[email]</a></li>
+          <li><a href="https://www.instagram.com/_nanascorner_/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#">[Facebook]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">&copy; <span id="year">2026</span> Nana's Corner</div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
