@@ -186,8 +186,8 @@
 
   <script>
     /* ---- Booking settings ----
-       BOOKING_ENDPOINT: a form service URL (for example a Formspree form,
-       https://formspree.io/f/xxxxxxx) that emails each request to you.
+       BOOKING_ENDPOINT: the Google Apps Script web app URL (ends in /exec,
+       see google-apps-script/README.md), or another form service URL.
        Leave it empty and the form opens the visitor's email app instead,
        pre-filled and addressed to BOOKING_EMAIL. */
     const BOOKING_ENDPOINT = '';
@@ -287,10 +287,11 @@
         data.append('summary', summary(data));
         const res = await fetch(BOOKING_ENDPOINT, {
           method: 'POST',
-          body: data,
+          body: new URLSearchParams(data),
           headers: { Accept: 'application/json' }
         });
-        if (!res.ok) throw new Error(res.status);
+        const reply = await res.json().catch(() => ({}));
+        if (!res.ok || reply.ok === false) throw new Error(reply.error || res.status);
         showDone(data.get('email'));
       } catch (err) {
         status.innerHTML = 'Sorry, that didn’t go through. Please try again, or email us at <a href="mailto:' + BOOKING_EMAIL + '">' + BOOKING_EMAIL + '</a>.';
