@@ -45,45 +45,10 @@ const BOOKING_ENDPOINT = 'https://script.google.com/macros/s/.../exec';
 const BOOKING_EMAIL = 'your GoDaddy address';
 ```
 
-## Booking board (kanban.html)
-
-`kanban.html` is a private board for managing bookings: every request from the
-form shows as a card in one of four columns — **New, Confirmed, Completed,
-Declined**. Drag a card to another column (or use the status menu on the card)
-and the Status cell in the Bookings sheet updates right away. Cards show the
-offering, date, time, party size, contact details, notes, and when the request
-came in. There's a search box and a refresh button; each column sorts soonest
-first.
-
-The board is **not linked from the public site** — go straight to
-`https://thenanascorner.com/kanban.html` and bookmark it. It also asks search
-engines not to index it.
-
-### Board setup (one time, about 2 minutes)
-
-The board is protected by a passcode, because it shows customers' names,
-emails, and phone numbers. The passcode lives in the script's Script
-Properties, never in the website files.
-
-1. In Apps Script, open **Project Settings** (gear icon in the left sidebar) →
-   **Script Properties** → **Add script property**.
-2. Property: `BOARD_KEY`. Value: pick a passcode and remember it.
-3. Paste the latest `Code.gs` from this repo into the editor and save.
-4. **Deploy → Manage deployments** → click the pencil → set **Version** to
-   **New version** → **Deploy**. This keeps the same web app URL.
-5. Open the board, enter the passcode once — it's remembered on that device.
-   Use **Forget passcode** on the board to sign out of a shared device.
-
-To change the passcode later, change the `BOARD_KEY` value in Script
-Properties (no redeploy needed). To change the columns, edit the `STATUSES`
-list in `Code.gs` and the `STATUSES` list in `kanban.html` to match, then
-redeploy as a new version.
-
 ## Good to know
 
 - **"Anyone" access** only means anyone can *submit* a booking, like any web form.
-  It gives no one access to your Sheet or email. The board's list and
-  status-change actions additionally need the `BOARD_KEY` passcode.
+  It gives no one access to your Sheet or email.
 - **Changing the script later:** after saving, go to **Deploy → Manage deployments**, click the pencil,
   set **Version** to **New version**, then **Deploy**. This keeps the same URL.
   Making a *new deployment* instead gives a new URL that the website doesn't know about.
@@ -91,9 +56,7 @@ redeploy as a new version.
 - **Errors:** the booking is saved even if an email fails. Check **Executions** (left sidebar in
   Apps Script) to see what went wrong.
 - **Status column:** the script fills in "New". Change it to Confirmed, Declined and so on as you go.
-  The board does this for you — drag the card or use its status menu.
 - **Privacy:** the Sheet holds customers' names, emails and phone numbers. Keep it private in Drive.
-  The board shows the same details, so don't share its URL publicly.
 
 ## Sending *from* your GoDaddy address (optional)
 
