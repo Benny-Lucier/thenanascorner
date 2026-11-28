@@ -5,11 +5,16 @@
  * Google Sheet, emails the business, and (optionally) emails the customer a
  * confirmation. Setup steps are in google-apps-script/README.md.
  *
- * It also powers the booking board (kanban.html): with action=list it returns
- * all bookings as JSON, and with action=setStatus it moves one booking to
- * another status column. Both board actions need the passcode stored as the
- * BOARD_KEY script property — the board asks for it once and remembers it on
- * that device. Nothing secret lives in the website files.
+ * It also serves the Nana's Corner Manager desktop app. With the passcode
+ * stored as the BOARD_KEY script property (Project Settings > Script
+ * Properties), the app can:
+ *   action=list         read all bookings as JSON
+ *   action=setStatus    change one booking's status
+ *   action=setBlackouts replace the blackout dates (vacations, holidays)
+ * Nothing secret lives in the website files.
+ *
+ * Blackout dates: booking.html reads them (dates only, no notes) with a GET to
+ * ?action=blackouts and warns visitors; doPost refuses bookings on them.
  *
  * After changing this code: Deploy > Manage deployments > edit (pencil) >
  * Version: "New version" > Deploy. That keeps the same web app URL.
@@ -49,7 +54,7 @@ const COLUMNS = [
   ['Notes', 'notes'],
 ];
 
-// Statuses shown as columns on the booking board (kanban.html).
+// Booking statuses the Manager app can set.
 const STATUSES = ['New', 'Confirmed', 'Completed', 'Declined'];
 
 function doPost(e) {
@@ -58,9 +63,10 @@ function doPost(e) {
   try {
     const p = (e && e.parameter) || {};
 
-    // Board actions (kanban.html). Both need the BOARD_KEY passcode.
+    // Manager app actions. All need the BOARD_KEY passcode.
     if (p.action === 'list') return json_(listBookings_(p.key));
     if (p.action === 'setStatus') return json_(setStatus_(p));
+    if (p.action === 'setBlackouts') return json_(setBlackouts_(p));
 
     // Spam trap field: real visitors never fill it. Pretend success.
     if (p._gotcha) return json_({ ok: true });
@@ -73,6 +79,14 @@ function doPost(e) {
     const missing = ['offering', 'date', 'name', 'email'].filter((k) => !v[k]);
     if (missing.length) return json_({ ok: false, error: 'Missing: ' + missing.join(', ') });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return json_({ ok: false, error: 'Invalid email' });
+    for (const k of ['date', 'alt_date']) {
+      if (v[k] && isBlackedOut_(v[k])) {
+        return json_({
+          ok: false, code: 'blackout', field: k,
+          error: "Sorry, we're not taking bookings on " + v[k] + '. Please choose another date.',
+        });
+      }
+    }
 
     v.received = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
     v.status = 'New';
@@ -95,13 +109,60 @@ function doPost(e) {
 }
 
 // Visiting the web app URL in a browser shows this, so you can check it's live.
-function doGet() {
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  // Public on purpose: the booking form needs it. Dates only, never notes.
+  if (p.action === 'blackouts') return json_({ ok: true, ranges: upcomingBlackouts_() });
   return ContentService.createTextOutput("Nana's Corner booking endpoint is running.");
 }
 
-// --- Booking board (kanban.html) ---
+// --- Blackout dates (set from the Manager app) ---
 
-// The board passcode lives in Script Properties (Project Settings > Script
+// Stored as JSON in the BLACKOUTS script property: [{ start, end }, ...]
+// with dates as YYYY-MM-DD and end on or after start.
+function loadBlackouts_() {
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty('BLACKOUTS');
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function todayStr_() {
+  return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+}
+
+function upcomingBlackouts_() {
+  const today = todayStr_();
+  return loadBlackouts_().filter((r) => r.end >= today);
+}
+
+function isBlackedOut_(date) {
+  return loadBlackouts_().some((r) => date >= r.start && date <= r.end);
+}
+
+// Replaces all blackout dates. p.ranges is a JSON string of [{ start, end }].
+function setBlackouts_(p) {
+  const err = checkKey_(p.key);
+  if (err) return { ok: false, error: err };
+  let ranges;
+  try { ranges = JSON.parse(p.ranges || '[]'); } catch (e) { return { ok: false, error: 'Bad ranges' }; }
+  if (!Array.isArray(ranges) || ranges.length > 150) return { ok: false, error: 'Bad ranges' };
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
+  const clean = [];
+  for (const r of ranges) {
+    if (!r || !iso.test(r.start) || !iso.test(r.end) || r.end < r.start) return { ok: false, error: 'Bad range' };
+    clean.push({ start: r.start, end: r.end });
+  }
+  PropertiesService.getScriptProperties().setProperty('BLACKOUTS', JSON.stringify(clean));
+  return { ok: true, count: clean.length };
+}
+
+// --- Manager app access (passcode-protected) ---
+
+// The passcode lives in Script Properties (Project Settings > Script
 // Properties), never in the repo. Returns an error string, or null when the
 // supplied key matches.
 function checkKey_(key) {
@@ -114,7 +175,7 @@ function checkKey_(key) {
 }
 
 // Returns { ok: true, bookings: [...] } — one object per sheet row, with its
-// sheet row number as `row` so the board can update that exact row later.
+// sheet row number as `row` so the app can update that exact row later.
 function listBookings_(key) {
   const err = checkKey_(key);
   if (err) return { ok: false, error: err };

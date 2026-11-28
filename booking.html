@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gochi+Hand&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -67,12 +67,15 @@
 
               <div class="field">
                 <label for="date">Preferred date *</label>
-                <input type="date" id="date" name="date" required>
+                <input type="date" id="date" name="date" required aria-describedby="date-msg">
+                <small class="field-msg" id="date-msg" hidden></small>
               </div>
               <div class="field">
                 <label for="alt-date">Backup date <span class="hint">(optional)</span></label>
-                <input type="date" id="alt-date" name="alt_date">
+                <input type="date" id="alt-date" name="alt_date" aria-describedby="alt-date-msg">
+                <small class="field-msg" id="alt-date-msg" hidden></small>
               </div>
+              <p class="unavailable full" id="unavailable" hidden></p>
 
               <fieldset class="field full">
                 <legend>Time of day</legend>
@@ -219,6 +222,38 @@
     altDate.min = today;
     date.addEventListener('change', () => { altDate.min = date.value || today; });
 
+    // Blackout dates (vacations, holidays) set in the Nana's Corner Manager app.
+    // The booking script also refuses these dates, so this is just a friendly heads-up.
+    let blackouts = [];
+    const niceDay = (s) => new Date(s + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const rangeText = (r) => r.start === r.end ? niceDay(r.start) : niceDay(r.start) + ' – ' + niceDay(r.end);
+    function checkDate(input) {
+      const r = input.value && blackouts.find((b) => input.value >= b.start && input.value <= b.end);
+      input.setCustomValidity(r ? 'Sorry, we’re not available ' + rangeText(r) + '. Please pick another date.' : '');
+      const msg = document.getElementById(input.id + '-msg');
+      msg.textContent = r ? input.validationMessage : '';
+      msg.hidden = !r;
+    }
+    date.addEventListener('change', () => checkDate(date));
+    altDate.addEventListener('change', () => checkDate(altDate));
+    if (BOOKING_ENDPOINT) {
+      fetch(BOOKING_ENDPOINT + '?action=blackouts')
+        .then((res) => res.json())
+        .then((reply) => {
+          if (!reply.ok || !Array.isArray(reply.ranges)) return;
+          const iso = /^\d{4}-\d{2}-\d{2}$/;
+          blackouts = reply.ranges.filter((r) => iso.test(r.start) && iso.test(r.end) && r.end >= today);
+          const note = document.getElementById('unavailable');
+          if (blackouts.length) {
+            note.textContent = 'Not available: ' + blackouts.map(rangeText).join(', ') + '.';
+            note.hidden = false;
+          }
+          checkDate(date);
+          checkDate(altDate);
+        })
+        .catch(() => { /* the booking script still checks dates when the form is sent */ });
+    }
+
     // Pre-select an offering from a link like booking.html?offering=[Item one]
     const wanted = new URLSearchParams(location.search).get('offering');
     if (wanted) {
@@ -261,7 +296,8 @@
       if (!form.checkValidity()) {
         const bad = form.querySelector(':invalid');
         const label = bad.labels?.[0]?.textContent.replace('*', '').replace(/\(.*\)/, '').trim();
-        status.textContent = label ? 'Please check “' + label + '”.' : 'Please check the highlighted field.';
+        status.textContent = bad.validity.customError ? bad.validationMessage
+          : label ? 'Please check “' + label + '”.' : 'Please check the highlighted field.';
         status.classList.add('error');
         bad.focus();
         return;
@@ -291,9 +327,19 @@
           headers: { Accept: 'application/json' }
         });
         const reply = await res.json().catch(() => ({}));
-        if (!res.ok || reply.ok === false) throw new Error(reply.error || res.status);
+        if (!res.ok || reply.ok === false) {
+          const failure = new Error(reply.error || res.status);
+          failure.reply = reply;
+          throw failure;
+        }
         showDone(data.get('email'));
       } catch (err) {
+        if (err.reply && err.reply.code === 'blackout') {
+          status.textContent = err.reply.error;
+          status.classList.add('error');
+          (err.reply.field === 'alt_date' ? altDate : date).focus();
+          return;
+        }
         status.innerHTML = 'Sorry, that didn’t go through. Please try again, or email us at <a href="mailto:' + BOOKING_EMAIL + '">' + BOOKING_EMAIL + '</a>.';
         status.classList.add('error');
       } finally {
